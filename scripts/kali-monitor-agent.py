@@ -79,7 +79,7 @@ def docker_containers():
 
 def ollama_models():
     try:
-        request = urllib.request.Request("http://127.0.0.1:11434/api/tags")
+        request = urllib.request.Request("http://172.17.0.1:11434/api/tags")
         with urllib.request.urlopen(request, timeout=1.5) as response:
             payload = json.load(response)
         models = [{
@@ -140,6 +140,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Max-Age", "600")
+        if self.headers.get("Access-Control-Request-Private-Network") == "true":
+            self.send_header("Access-Control-Allow-Private-Network", "true")
         self.send_header("Vary", "Origin")
         self.end_headers()
 
