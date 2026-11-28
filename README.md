@@ -87,3 +87,35 @@ npm run build    # production build → dashboard/dist
         ├── lib/               # github.js (live API) · imageStats.js (baked registry data)
         └── data/tools.js      # tool inventory (mirrors the Dockerfile)
 ```
+
+## 📡 Live Kali host monitoring
+
+The dashboard now includes a **Live Monitor** page for real host telemetry when opened in a browser on the Kali machine.
+
+- CPU, memory, root-disk usage and system uptime
+- Read-only Docker container inventory
+- Ollama model inventory
+- Optional local Python agent at `127.0.0.1:8765`
+
+The GitHub Pages site is static and cannot inspect a visitor's computer by itself. To enable live metrics, clone this repository on Kali and run:
+
+```bash
+bash scripts/install-kali-monitor-agent.sh
+```
+
+The installer creates a per-user systemd service. It does not use sudo and does not change Docker, Ollama, n8n or other services. The agent binds only to loopback, allows the project's GitHub Pages origin and local Vite development origins, and exposes read-only GET endpoints. It has no shell, file, log, credential or control endpoints.
+
+Check the agent:
+
+```bash
+curl http://127.0.0.1:8765/api/health
+curl http://127.0.0.1:8765/api/metrics
+```
+
+Disable it:
+
+```bash
+systemctl --user disable --now rintu-kali-monitor.service
+```
+
+See [monitoring documentation](docs/monitoring.md) for architecture and security details.
