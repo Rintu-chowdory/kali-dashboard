@@ -1,0 +1,25 @@
+/* Live host monitoring */
+.monitor-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+.monitor-connection { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:11px; }
+.monitor-connection .dot { width:7px; height:7px; border-radius:50%; background:var(--muted-2); }
+.monitor-connection.online .dot { background:var(--green); box-shadow:0 0 8px var(--green); }
+.monitor-action { border:1px solid var(--border-soft); background:var(--panel); color:var(--green); border-radius:8px; padding:8px 12px; font:inherit; font-size:11px; cursor:pointer; }
+.monitor-action:disabled { opacity:.5; cursor:wait; }
+.monitor-grid-live { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:16px; }
+.monitor-metric { min-width:0; }
+.monitor-metric .metric-number { font-size:26px; font-weight:700; color:var(--green); margin:8px 0 4px; }
+.monitor-metric .metric-track { height:6px; border-radius:99px; overflow:hidden; background:rgba(255,255,255,.07); margin-top:12px; }
+.monitor-metric .metric-fill { height:100%; border-radius:99px; background:var(--green); transition:width .3s ease; }
+.monitor-meta { color:var(--muted); font-size:10px; }
+.monitor-table { width:100%; border-collapse:collapse; font-size:11px; }
+.monitor-table th,.monitor-table td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border-soft); vertical-align:top; }
+.monitor-table th { color:var(--muted); font-size:9px; letter-spacing:1px; text-transform:uppercase; }
+.monitor-table td { color:#c8d4cd; overflow-wrap:anywhere; }
+.monitor-pill { display:inline-block; padding:3px 7px; border-radius:99px; font-size:9px; text-transform:uppercase; border:1px solid var(--border-soft); color:var(--muted); }
+.monitor-pill.running { color:var(--green); border-color:rgba(0,255,136,.25); }
+.monitor-pill.exited { color:var(--amber); border-color:rgba(255,204,0,.25); }
+.monitor-empty { color:var(--muted); font-size:11px; padding:12px 0; }
+.monitor-error { color:var(--amber); font-size:11px; line-height:1.7; }
+.monitor-code { font-family:var(--font-mono); color:var(--cyan); overflow-wrap:anywhere; }
+@media(max-width:1050px) { .monitor-grid-live { grid-template-columns:1fr 1fr; } }
+@media(max-width:650px) { .monitor-grid-live { grid-template-columns:1fr; } .monitor-table { font-size:10px; } }
